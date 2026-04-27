@@ -65,7 +65,7 @@ const projects = [
     tags: ["React", "Node.js", "Java", "SASS"],
     github: "https://github.com/iceptutemalahleni/library-Frontend",
     year: "2025",
-    status: "completed"
+    status: "completed" as const
   },
   {
     id: 2,
@@ -75,7 +75,7 @@ const projects = [
     tags: ["In Development", "Field Ops", "Smart Tools"],
     github: "https://github.com/vhutheluresources-rgb/sitevisit-Smart-field-operations",
     year: "2026",
-    status: "in-progress"
+    status: "in-progress" as const
   }
 ];
 
@@ -118,6 +118,20 @@ interface Project {
   link?: string;
   year: string;
   status: 'completed' | 'in-progress';
+}
+
+interface FeaturedProjectData {
+  id: number;
+  title: string;
+  subtitle: string;
+  tagline: string;
+  description: string;
+  highlights: string[];
+  stats: { value: string; label: string }[];
+  tech: string[];
+  link: string;
+  year: string;
+  featured: boolean;
 }
 
 interface ProjectCardProps {
@@ -186,6 +200,9 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
 // FEATURED PROJECT COMPONENT
 // ─────────────────────────────────────────────────────────────
 const FeaturedProject: React.FC = () => {
+  // ✅ Safe approach - let TypeScript infer the type
+  const project = featuredProject;
+  
   return (
     <motion.article
       variants={cardVariants}
@@ -199,21 +216,21 @@ const FeaturedProject: React.FC = () => {
       <div className="featured-content">
         <div className="featured-header">
           <div className="featured-meta">
-            <span className="project-year">{featuredProject.year}</span>
+            <span className="project-year">{project.year}</span>
             <span className="project-status project-status--featured">Featured</span>
           </div>
-          <h2 className="featured-title">{featuredProject.title}</h2>
-          <p className="featured-subtitle">{featuredProject.subtitle}</p>
-          <p className="featured-tagline">{featuredProject.tagline}</p>
+          <h2 className="featured-title">{project.title}</h2>
+          <p className="featured-subtitle">{project.subtitle}</p>
+          <p className="featured-tagline">{project.tagline}</p>
         </div>
 
         <div className="featured-grid">
           <div className="featured-description">
-            <p>{featuredProject.description}</p>
+            <p>{project.description}</p>
           </div>
 
           <div className="featured-stats">
-            {featuredProject.stats.map((stat, index) => (
+            {project.stats.map((stat, index) => (
               <div key={index} className="stat-box">
                 <span className="stat-value">{stat.value}</span>
                 <span className="stat-label">{stat.label}</span>
@@ -225,7 +242,7 @@ const FeaturedProject: React.FC = () => {
         <div className="featured-highlights">
           <h4 className="highlights-title">Key Features</h4>
           <div className="highlights-list">
-            {featuredProject.highlights.map((highlight) => (
+            {project.highlights.map((highlight) => (
               <div key={highlight} className="highlight-item">
                 <span className="highlight-dot"></span>
                 <span>{highlight}</span>
@@ -237,7 +254,7 @@ const FeaturedProject: React.FC = () => {
         <div className="featured-tech">
           <span className="tech-label">Technologies:</span>
           <div className="tech-list">
-            {featuredProject.tech.map((tech) => (
+            {project.tech.map((tech) => (
               <span key={tech} className="tech-tag">{tech}</span>
             ))}
           </div>
@@ -245,7 +262,7 @@ const FeaturedProject: React.FC = () => {
 
         <div className="featured-cta">
           <motion.a
-            href={featuredProject.link}
+            href={project.link}
             target="_blank"
             rel="noopener noreferrer"
             whileHover={{ scale: 1.02 }}
